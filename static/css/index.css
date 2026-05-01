@@ -1,0 +1,681 @@
+/* ================================
+   AgroTech Solution - Home Page CSS
+   Responsive + Professional Design
+================================ */
+
+/* ---------- Global ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(135deg, #ecfdf5, #f0fdfa, #eff6ff);
+  color: #0f172a;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ---------- Reusable ---------- */
+.page-card {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(34, 197, 94, 0.15);
+  border-radius: 24px;
+  padding: 22px;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+  transition: all 0.35s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.page-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(34, 197, 94, 0.08),
+    rgba(14, 165, 233, 0.06)
+  );
+  opacity: 0;
+  transition: 0.35s ease;
+  pointer-events: none;
+}
+
+.page-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.14);
+  border-color: rgba(34, 197, 94, 0.35);
+}
+
+.page-card:hover::before {
+  opacity: 1;
+}
+
+.section-heading {
+  width: min(760px, 92%);
+  margin: 0 auto 46px;
+  text-align: center;
+}
+
+.section-heading h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.15;
+  color: #064e3b;
+  margin-bottom: 14px;
+  font-weight: 800;
+}
+
+.section-heading p {
+  font-size: 1rem;
+  color: #475569;
+  line-height: 1.75;
+}
+
+/* ---------- Buttons ---------- */
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 13px 24px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.btn-primary {
+  color: #ffffff;
+  background: linear-gradient(135deg, #16a34a, #0d9488, #0284c7);
+  box-shadow: 0 14px 30px rgba(13, 148, 136, 0.28);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px rgba(13, 148, 136, 0.38);
+}
+
+.btn-secondary {
+  color: #065f46;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(6, 95, 70, 0.18);
+}
+
+.btn-secondary:hover {
+  background: #ecfdf5;
+  transform: translateY(-3px);
+}
+
+/* ================================
+   Hero Section
+================================ */
+.hero-section {
+  min-height: 92vh;
+  position: relative;
+  padding: 80px 20px 60px;
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(34, 197, 94, 0.24),
+      transparent 34%
+    ),
+    radial-gradient(circle at right, rgba(14, 165, 233, 0.22), transparent 35%),
+    linear-gradient(135deg, #052e16, #065f46 45%, #0f766e 100%);
+  overflow: hidden;
+}
+
+.hero-section::before {
+  content: "";
+  position: absolute;
+  width: 440px;
+  height: 440px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  top: -160px;
+  right: -130px;
+}
+
+.hero-section::after {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: rgba(34, 211, 238, 0.12);
+  bottom: -100px;
+  left: -80px;
+}
+
+.hero-overlay {
+  position: relative;
+  z-index: 2;
+  width: min(1200px, 100%);
+  margin: auto;
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 48px;
+}
+
+.hero-text {
+  color: #ffffff;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  color: #dcfce7;
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(14px);
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.hero-text h1 {
+  font-size: clamp(2.7rem, 6vw, 5.4rem);
+  line-height: 1.02;
+  margin-bottom: 22px;
+  font-weight: 900;
+  letter-spacing: -2px;
+}
+
+.hero-text p {
+  max-width: 680px;
+  font-size: 1.07rem;
+  line-height: 1.85;
+  color: #d1fae5;
+  margin-bottom: 30px;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 34px;
+}
+
+/* ---------- Hero Highlights ---------- */
+.hero-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.highlight-box {
+  padding: 18px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(14px);
+  transition: all 0.3s ease;
+}
+
+.highlight-box:hover {
+  transform: translateY(-6px);
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.highlight-box h3 {
+  font-size: 1rem;
+  margin-bottom: 8px;
+  color: #ffffff;
+}
+
+.highlight-box p {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  margin: 0;
+  color: #ccfbf1;
+}
+
+/* ---------- Hero Image ---------- */
+.hero-visual {
+  display: flex;
+  justify-content: center;
+}
+
+.hero-image-card {
+  width: 100%;
+  max-width: 460px;
+  padding: 14px;
+  border-radius: 34px;
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.28);
+  animation: floatImage 4s ease-in-out infinite;
+}
+
+.hero-image {
+  width: 100%;
+  height: 470px;
+  object-fit: cover;
+  border-radius: 26px;
+}
+
+@keyframes floatImage {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+/* ================================
+   Stats Section
+================================ */
+.stats-section {
+  padding: 0 20px;
+  margin-top: -42px;
+  position: relative;
+  z-index: 5;
+}
+
+.stats-container {
+  width: min(1100px, 100%);
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.stat-card {
+  text-align: center;
+  padding: 28px 18px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(34, 197, 94, 0.16);
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.1);
+  transition: 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-8px);
+}
+
+.stat-card h2 {
+  font-size: 2rem;
+  color: #059669;
+  margin-bottom: 8px;
+  font-weight: 900;
+}
+
+.stat-card p {
+  color: #475569;
+  font-weight: 600;
+}
+
+/* ================================
+   Services Section
+================================ */
+.services-section,
+.benefits-section,
+.workflow-section,
+.trust-section {
+  padding: 90px 20px;
+}
+
+.services-grid {
+  width: min(1180px, 100%);
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+
+.home-card-image {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  border-radius: 18px;
+  margin-bottom: 18px;
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12);
+  transition: all 0.35s ease;
+}
+
+.page-card:hover .home-card-image {
+  transform: scale(1.03);
+}
+
+.service-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  font-size: 1.8rem;
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, #dcfce7, #ccfbf1);
+}
+
+.service-card h3,
+.benefit-card h3,
+.workflow-card h3,
+.trust-card h3 {
+  font-size: 1.3rem;
+  color: #064e3b;
+  margin-bottom: 12px;
+  font-weight: 800;
+}
+
+.service-card p,
+.benefit-card p,
+.workflow-card p,
+.trust-card p {
+  color: #475569;
+  line-height: 1.7;
+  font-size: 0.96rem;
+}
+
+.service-card ul {
+  margin-top: 18px;
+  padding-left: 0;
+  list-style: none;
+}
+
+.service-card li {
+  position: relative;
+  padding-left: 26px;
+  margin-bottom: 10px;
+  color: #334155;
+  font-size: 0.93rem;
+}
+
+.service-card li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #16a34a;
+  font-weight: 900;
+}
+
+/* ================================
+   Benefits Section
+================================ */
+.benefits-section {
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(14, 165, 233, 0.12),
+      transparent 30%
+    ),
+    linear-gradient(135deg, #f8fafc, #ecfdf5);
+}
+
+.benefits-grid {
+  width: min(1180px, 100%);
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+/* ================================
+   Workflow Section
+================================ */
+.workflow-grid {
+  width: min(1050px, 100%);
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+
+.workflow-card {
+  text-align: center;
+}
+
+.workflow-step {
+  display: inline-flex;
+  width: 64px;
+  height: 64px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 22px;
+  margin-bottom: 18px;
+  color: #ffffff;
+  font-weight: 900;
+  font-size: 1.15rem;
+  background: linear-gradient(135deg, #16a34a, #0d9488, #0284c7);
+  box-shadow: 0 14px 30px rgba(13, 148, 136, 0.25);
+}
+
+/* ================================
+   Trust Section
+================================ */
+.trust-section {
+  background:
+    radial-gradient(circle at left, rgba(34, 197, 94, 0.13), transparent 32%),
+    linear-gradient(135deg, #f0fdfa, #f8fafc);
+}
+
+.trust-grid {
+  width: min(980px, 100%);
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.trust-card {
+  text-align: center;
+}
+
+/* ================================
+   CTA Section
+================================ */
+.cta-section {
+  padding: 90px 20px;
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(34, 197, 94, 0.28),
+      transparent 35%
+    ),
+    linear-gradient(135deg, #064e3b, #0f766e, #0284c7);
+}
+
+.cta-content {
+  width: min(820px, 100%);
+  margin: auto;
+  text-align: center;
+  color: #ffffff;
+}
+
+.cta-content h2 {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.2;
+  margin-bottom: 18px;
+  font-weight: 900;
+}
+
+.cta-content p {
+  color: #d1fae5;
+  line-height: 1.8;
+  font-size: 1.05rem;
+  margin-bottom: 28px;
+}
+
+/* ================================
+   Responsive Design
+================================ */
+
+/* Tablets */
+@media (max-width: 992px) {
+  .hero-section {
+    padding-top: 70px;
+  }
+
+  .hero-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero-text p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .hero-highlights {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .hero-image-card {
+    max-width: 620px;
+  }
+
+  .hero-image {
+    height: 360px;
+  }
+
+  .stats-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .services-grid,
+  .workflow-grid,
+  .trust-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .benefits-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .hero-section {
+    min-height: auto;
+    padding: 64px 16px 50px;
+  }
+
+  .hero-text h1 {
+    letter-spacing: -1px;
+  }
+
+  .hero-text p {
+    font-size: 0.98rem;
+  }
+
+  .hero-highlights {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-visual {
+    display: none;
+  }
+
+  .stats-section {
+    margin-top: 0;
+    padding-top: 30px;
+  }
+
+  .stats-container,
+  .services-grid,
+  .benefits-grid,
+  .workflow-grid,
+  .trust-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .services-section,
+  .benefits-section,
+  .workflow-section,
+  .trust-section,
+  .cta-section {
+    padding: 68px 16px;
+  }
+
+  .section-heading {
+    margin-bottom: 34px;
+  }
+
+  .page-card {
+    padding: 20px;
+    border-radius: 22px;
+  }
+
+  .home-card-image {
+    height: 190px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .hero-section {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .hero-badge {
+    font-size: 0.82rem;
+    padding: 8px 14px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    width: 100%;
+  }
+
+  .highlight-box {
+    padding: 16px;
+  }
+
+  .stat-card {
+    padding: 24px 14px;
+  }
+
+  .stat-card h2 {
+    font-size: 1.8rem;
+  }
+
+  .home-card-image {
+    height: 175px;
+  }
+
+  .service-card h3,
+  .benefit-card h3,
+  .workflow-card h3,
+  .trust-card h3 {
+    font-size: 1.18rem;
+  }
+}

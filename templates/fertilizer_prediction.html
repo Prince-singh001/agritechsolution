@@ -1,0 +1,203 @@
+{% extends 'base.html' %} {% block title %}Fertilizer Prediction | AgroTech
+Solution{% endblock %} {% block content %}
+
+<section class="fertilizer-page">
+  <div class="fertilizer-hero-card">
+    <div class="fertilizer-hero-content">
+      <span class="fertilizer-badge">🧪 Smart Fertilizer Recommendation</span>
+
+      <h1>Fertilizer Recommendation</h1>
+
+      <p>
+        Enter crop, soil nutrients, moisture, and temperature values to get the
+        best fertilizer recommendation with quantity, cost, and sustainability
+        insight.
+      </p>
+
+      <div class="fertilizer-mini-stats">
+        <div>
+          <h3>NPK</h3>
+          <p>Nutrient analysis</p>
+        </div>
+
+        <div>
+          <h3>Soil</h3>
+          <p>Moisture support</p>
+        </div>
+
+        <div>
+          <h3>₹</h3>
+          <p>Cost estimate</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="fertilizer-hero-image-card">
+      <img
+        src="https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=1000&q=80"
+        alt="Fertilizer Recommendation"
+        class="fertilizer-hero-image"
+      />
+    </div>
+  </div>
+
+  <div class="fertilizer-main-grid">
+    <div class="fertilizer-form-card">
+      <div class="fertilizer-card-heading">
+        <span>📊</span>
+        <div>
+          <h2>Enter Fertilizer Parameters</h2>
+          <p>Fill all values carefully for accurate fertilizer guidance.</p>
+        </div>
+      </div>
+
+      <form method="POST" class="fertilizer-grid-form">
+        <div class="fertilizer-input-group">
+          <label>Crop Type</label>
+          <input
+            type="text"
+            name="crop"
+            placeholder="Example: Rice, Wheat, Maize"
+            required
+          />
+        </div>
+
+        <div class="fertilizer-input-group">
+          <label>Nitrogen</label>
+          <input
+            type="number"
+            step="any"
+            name="n"
+            placeholder="Enter Nitrogen value"
+            required
+          />
+        </div>
+
+        <div class="fertilizer-input-group">
+          <label>Phosphorous</label>
+          <input
+            type="number"
+            step="any"
+            name="p"
+            placeholder="Enter Phosphorous value"
+            required
+          />
+        </div>
+
+        <div class="fertilizer-input-group">
+          <label>Potassium</label>
+          <input
+            type="number"
+            step="any"
+            name="k"
+            placeholder="Enter Potassium value"
+            required
+          />
+        </div>
+
+        <div class="fertilizer-input-group">
+          <label>Moisture</label>
+          <input
+            type="number"
+            step="any"
+            name="moisture"
+            placeholder="Enter soil moisture"
+            required
+          />
+        </div>
+
+        <div class="fertilizer-input-group">
+          <label>Temperature</label>
+          <input
+            type="number"
+            step="any"
+            name="temperature"
+            placeholder="Temperature (°C)"
+            required
+          />
+        </div>
+
+        <button type="submit" class="btn-primary fertilizer-submit-btn">
+          Predict Fertilizer
+        </button>
+      </form>
+    </div>
+
+    <div class="fertilizer-result-side">
+      {% if result %}
+      <div class="fertilizer-result-card">
+        <div class="fertilizer-result-icon">✅</div>
+
+        <h3>Recommendation Result</h3>
+
+        <div class="fertilizer-result-box">
+          <span>Recommended Fertilizer</span>
+          <strong>{{ result["Recommended Fertilizer"] }}</strong>
+        </div>
+
+        <div class="fertilizer-result-details">
+          <div class="fertilizer-detail-item">
+            <span>Crop</span>
+            <strong>{{ result["Crop"] }}</strong>
+          </div>
+
+          <div class="fertilizer-detail-item">
+            <span>Quantity</span>
+            <strong>{{ result["Quantity (kg/ha)"] }} kg/ha</strong>
+          </div>
+
+          <div class="fertilizer-detail-item">
+            <span>Cost</span>
+            <strong>₹{{ result["Cost (₹)"] }}</strong>
+          </div>
+        </div>
+
+        <div class="fertilizer-sustainability-box">
+          <h4>🌍 Sustainability</h4>
+          <p>{{ result["Sustainability"] }}</p>
+        </div>
+      </div>
+      {% else %}
+      <div class="fertilizer-result-card empty-fertilizer-result">
+        <div class="fertilizer-result-icon">🧪</div>
+
+        <h3>No Recommendation Yet</h3>
+
+        <p>
+          Enter crop and soil nutrient values, then click Predict Fertilizer to
+          get fertilizer suggestion, quantity, cost, and sustainability result.
+        </p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="fertilizer-info-section">
+  <div class="fertilizer-info-card">
+    <div class="fertilizer-info-icon">🌱</div>
+    <h3>Nutrient Balance</h3>
+    <p>
+      Helps maintain proper Nitrogen, Phosphorous and Potassium balance for
+      better crop growth.
+    </p>
+  </div>
+
+  <div class="fertilizer-info-card">
+    <div class="fertilizer-info-icon">💧</div>
+    <h3>Moisture Aware</h3>
+    <p>
+      Uses soil moisture and temperature values to improve fertilizer planning.
+    </p>
+  </div>
+
+  <div class="fertilizer-info-card">
+    <div class="fertilizer-info-icon">💰</div>
+    <h3>Cost Support</h3>
+    <p>
+      Shows estimated cost and quantity to support practical farm budgeting.
+    </p>
+  </div>
+</section>
+
+{% endblock %}

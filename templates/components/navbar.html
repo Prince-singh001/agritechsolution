@@ -1,0 +1,154 @@
+<nav class="navbar">
+  <div class="nav-container">
+    <a
+      href="{{ url_for('home') }}"
+      class="brand-logo"
+      aria-label="AgriSolution Home"
+    >
+      <img
+        src="{{ url_for('static', filename='images/logo.png') }}"
+        alt="AgriSolution Logo"
+        class="logo-img"
+      />
+      <span class="brand-text" data-i18n="brandText">AgriSolution</span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      onclick="toggleMenu()"
+      aria-label="Toggle menu"
+      type="button"
+    >
+      ☰
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+      {% if session.get('user_id') %}
+
+      <li>
+        <a href="{{ url_for('dashboard') }}" data-i18n="navDashboard">
+          <span class="nav-icon">📊</span>
+          Dashboard
+        </a>
+      </li>
+
+      <li class="nav-dropdown">
+        <button
+          type="button"
+          class="nav-dropdown-toggle"
+          onclick="toggleDropdown(event)"
+        >
+          <span class="nav-icon">🌾</span>
+          Modules
+          <span class="dropdown-arrow">▾</span>
+        </button>
+
+        <ul class="nav-dropdown-menu">
+          <li>
+            <a
+              href="{{ url_for('prediction.crop_prediction') }}"
+              data-i18n="navCrop"
+            >
+              <span class="nav-icon">🌱</span>
+              Crop
+            </a>
+          </li>
+
+          <li>
+            <a
+              href="{{ url_for('prediction.fertilizer_prediction') }}"
+              data-i18n="navFertilizer"
+            >
+              <span class="nav-icon">🧪</span>
+              Fertilizer
+            </a>
+          </li>
+
+          <li>
+            <a
+              href="{{ url_for('prediction.disease_detection') }}"
+              data-i18n="navDisease"
+            >
+              <span class="nav-icon">🍃</span>
+              Disease
+            </a>
+          </li>
+        </ul>
+      </li>
+
+      <li>
+        <a href="{{ url_for('profile') }}" data-i18n="navProfile">
+          <span class="nav-icon">👤</span>
+          Profile
+        </a>
+      </li>
+
+      <li>
+        <select
+          id="languageSelect"
+          onchange="changeLanguage()"
+          class="language-select small-language-select"
+          aria-label="Select language"
+        >
+          <option value="en">EN</option>
+          <option value="hi">हि</option>
+        </select>
+      </li>
+
+      <li>
+        <a
+          href="{{ url_for('logout') }}"
+          class="nav-btn logout-btn"
+          data-i18n="navLogout"
+        >
+          Logout
+        </a>
+      </li>
+      <li>
+        <a href="{{ url_for('krishi_chatbot') }}">
+          <span class="nav-icon">🤖</span>
+        </a>
+      </li>
+
+      {% else %}
+
+      <li>
+        <a href="{{ url_for('home') }}" data-i18n="navHome">
+          <span class="nav-icon">🏠</span>
+          Home
+        </a>
+      </li>
+
+      <li>
+        <a href="{{ url_for('register') }}" data-i18n="navRegister">
+          <span class="nav-icon">📝</span>
+          Register
+        </a>
+      </li>
+
+      <li>
+        <a
+          href="{{ url_for('login') }}"
+          class="nav-btn login-btn"
+          data-i18n="navLogin"
+        >
+          Login
+        </a>
+      </li>
+
+      <li>
+        <select
+          id="languageSelect"
+          onchange="changeLanguage()"
+          class="language-select small-language-select"
+          aria-label="Select language"
+        >
+          <option value="en">EN</option>
+          <option value="hi">हि</option>
+        </select>
+      </li>
+
+      {% endif %}
+    </ul>
+  </div>
+</nav>

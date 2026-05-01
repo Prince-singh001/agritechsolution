@@ -1,0 +1,158 @@
+{% extends 'base.html' %} {% block title %}Disease Detection | AgroTech
+Solution{% endblock %} {% block content %}
+
+<section class="disease-page">
+  <div class="disease-hero-card">
+    <div class="disease-hero-content">
+      <span class="disease-badge">🍃 AI Leaf Disease Detection</span>
+
+      <h1>Disease Detection</h1>
+
+      <p>
+        Upload a crop leaf image and let the AI model analyze possible disease
+        status, prediction, and confidence score for faster farming decisions.
+      </p>
+
+      <div class="disease-mini-stats">
+        <div>
+          <h3>Image</h3>
+          <p>Leaf upload</p>
+        </div>
+
+        <div>
+          <h3>AI</h3>
+          <p>Analysis</p>
+        </div>
+
+        <div>
+          <h3>%</h3>
+          <p>Confidence</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="disease-hero-image-card">
+      <img
+        src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&w=1000&q=80"
+        alt="Leaf Disease Detection"
+        class="disease-hero-image"
+      />
+    </div>
+  </div>
+
+  <!-- Upload section moved to top -->
+  <div class="disease-upload-card disease-upload-top-card">
+    <div class="disease-card-heading">
+      <span>📷</span>
+      <div>
+        <h2>Upload Leaf Image</h2>
+        <p>Choose a clear leaf image for better disease detection accuracy.</p>
+      </div>
+    </div>
+
+    <form
+      method="POST"
+      enctype="multipart/form-data"
+      class="disease-upload-form disease-upload-top-form"
+    >
+      <label class="disease-file-upload">
+        <input type="file" name="leaf_image" accept="image/*" required />
+        <span class="upload-icon">⬆️</span>
+        <strong>Select Leaf Image</strong>
+        <small>Supported formats: JPG, PNG, JPEG</small>
+      </label>
+
+      <div class="disease-tips-box disease-tips-inline">
+        <h3>📌 Image Tips</h3>
+        <ul>
+          <li>Use a clear and focused leaf image.</li>
+          <li>Avoid blurry or dark photos.</li>
+          <li>Capture the affected leaf area properly.</li>
+        </ul>
+      </div>
+
+      <button type="submit" class="btn-primary disease-submit-btn">
+        Analyze Image
+      </button>
+    </form>
+  </div>
+
+  <!-- Result and preview section -->
+  <div class="disease-result-grid">
+    {% if image_path %}
+    <div class="disease-preview-card">
+      <h3>Uploaded Leaf Preview</h3>
+
+      <div class="disease-preview-box">
+        <img src="/{{ image_path }}" alt="Uploaded Leaf Image" />
+      </div>
+    </div>
+    {% endif %} {% if result %}
+    <div class="disease-result-card">
+      <div class="disease-result-icon">✅</div>
+
+      <h3>Detection Result</h3>
+
+      <div class="disease-result-box">
+        <span>Prediction</span>
+        <strong>{{ result["prediction"] }}</strong>
+      </div>
+
+      <div class="disease-result-details">
+        <div class="disease-detail-item">
+          <span>Status</span>
+          <strong>{{ result["status"] }}</strong>
+        </div>
+
+        <div class="disease-detail-item">
+          <span>Confidence</span>
+          <strong>{{ result["confidence"] }}%</strong>
+        </div>
+      </div>
+
+      <div class="disease-advice-box">
+        <h4>🌿 Farming Advice</h4>
+        <p>
+          If disease symptoms are visible, isolate affected plants, avoid
+          over-irrigation, and consult an agriculture expert for treatment.
+        </p>
+      </div>
+    </div>
+    {% else %}
+    <div class="disease-result-card empty-disease-result">
+      <div class="disease-result-icon">🍃</div>
+
+      <h3>No Detection Yet</h3>
+
+      <p>
+        Upload a leaf image and click Analyze Image to see disease status,
+        prediction, and confidence score.
+      </p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="disease-info-section">
+  <div class="disease-info-card">
+    <div class="disease-info-icon">📷</div>
+    <h3>Image-Based Detection</h3>
+    <p>Uses uploaded leaf images to detect possible crop disease conditions.</p>
+  </div>
+
+  <div class="disease-info-card">
+    <div class="disease-info-icon">⚡</div>
+    <h3>Fast Analysis</h3>
+    <p>
+      Helps farmers identify possible disease symptoms quickly and take action.
+    </p>
+  </div>
+
+  <div class="disease-info-card">
+    <div class="disease-info-icon">🌾</div>
+    <h3>Crop Protection</h3>
+    <p>Early disease detection supports better crop health and reduces loss.</p>
+  </div>
+</section>
+
+{% endblock %}

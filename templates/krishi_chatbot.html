@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Agri Assistant 🌾</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --green-primary: #4f7f6a;
+        --green-soft: #eaf4ef;
+        --green-dark: #2f5d50;
+        --bg-light: #f7f9f8;
+        --text-dark: #2e2e2e;
+        --white: #ffffff;
+        --danger: #ef4444;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #eef6f2, #f7f9f8);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 16px;
+      }
+
+      .chat-container {
+        width: 100%;
+        max-width: 900px;
+        height: 90vh;
+        background: var(--white);
+        border-radius: 18px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      .chat-header {
+        background: linear-gradient(
+          135deg,
+          var(--green-primary),
+          var(--green-dark)
+        );
+        color: white;
+        padding: 16px;
+        text-align: center;
+      }
+
+      .chat-header h1 {
+        font-size: 18px;
+        margin-bottom: 4px;
+      }
+
+      .chat-header span {
+        font-size: 12px;
+        opacity: 0.85;
+      }
+
+      #response {
+        flex: 1;
+        padding: 16px;
+        background: var(--bg-light);
+        overflow-y: auto;
+        scroll-behavior: smooth;
+      }
+
+      .bot-msg,
+      .user-msg,
+      .typing-msg {
+        max-width: 75%;
+        padding: 12px 14px;
+        margin-bottom: 10px;
+        border-radius: 14px;
+        font-size: 14px;
+        line-height: 1.5;
+        white-space: pre-line;
+        word-wrap: break-word;
+        animation: msgIn 0.2s ease;
+      }
+
+      @keyframes msgIn {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .bot-msg {
+        background: var(--green-soft);
+        color: var(--text-dark);
+        border-left: 4px solid var(--green-primary);
+      }
+
+      .user-msg {
+        background: var(--green-primary);
+        color: white;
+        margin-left: auto;
+      }
+
+      .typing-msg {
+        width: fit-content;
+        background: var(--green-soft);
+        color: var(--text-dark);
+        border-left: 4px solid var(--green-primary);
+      }
+
+      .typing-dots {
+        display: inline-flex;
+        gap: 4px;
+        align-items: center;
+      }
+
+      .typing-dots span {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--green-primary);
+        animation: typing 1s infinite ease-in-out;
+      }
+
+      .typing-dots span:nth-child(2) {
+        animation-delay: 0.15s;
+      }
+
+      .typing-dots span:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+
+      @keyframes typing {
+        0%,
+        80%,
+        100% {
+          opacity: 0.35;
+          transform: translateY(0);
+        }
+
+        40% {
+          opacity: 1;
+          transform: translateY(-4px);
+        }
+      }
+
+      form {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px;
+        border-top: 1px solid #e0e0e0;
+        background: #fff;
+      }
+
+      form input {
+        flex: 1;
+        min-width: 0;
+        padding: 12px 16px;
+        border-radius: 25px;
+        border: 1px solid #ccc;
+        outline: none;
+        font-size: 14px;
+        transition: 0.25s ease;
+      }
+
+      form input:focus {
+        border-color: var(--green-primary);
+        box-shadow: 0 0 0 4px rgba(79, 127, 106, 0.12);
+      }
+
+      form button {
+        width: 44px;
+        height: 44px;
+        flex: 0 0 44px;
+        border-radius: 50%;
+        border: none;
+        cursor: pointer;
+        font-size: 18px;
+        color: white;
+        background: var(--green-primary);
+        transition: 0.25s ease;
+      }
+
+      form button:hover {
+        background: var(--green-dark);
+        transform: translateY(-2px);
+      }
+
+      #micBtn.listening {
+        background: var(--danger);
+        animation: pulseMic 1s infinite;
+      }
+
+      @keyframes pulseMic {
+        0% {
+          box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+        }
+
+        70% {
+          box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+        }
+
+        100% {
+          box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+        }
+      }
+
+      select {
+        height: 40px;
+        padding: 0 8px;
+        border-radius: 10px;
+        border: 1px solid #ccc;
+        outline: none;
+        font-size: 12px;
+        background: white;
+        color: var(--text-dark);
+      }
+
+      label {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 12px;
+        color: var(--text-dark);
+        white-space: nowrap;
+        cursor: pointer;
+      }
+
+      label input {
+        width: auto;
+        flex: none;
+      }
+
+      @media (max-width: 700px) {
+        body {
+          padding: 0;
+        }
+
+        .chat-container {
+          height: 100vh;
+          border-radius: 0;
+        }
+
+        form {
+          flex-wrap: wrap;
+        }
+
+        form input {
+          flex: 1 1 100%;
+          order: 1;
+        }
+
+        button[type="submit"] {
+          order: 2;
+        }
+
+        #micBtn {
+          order: 3;
+        }
+
+        select {
+          order: 4;
+          flex: 1;
+        }
+
+        label {
+          order: 5;
+        }
+
+        .bot-msg,
+        .user-msg,
+        .typing-msg {
+          max-width: 88%;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="chat-container">
+      <div class="chat-header">
+        <h1>🌾 Agri Assistant</h1>
+        <span>Smart Farming Help</span>
+      </div>
+
+      <div id="response">
+        <div class="bot-msg">
+          Hello 👋 I’m your farming assistant. Ask me about crops, fertilizer,
+          weather 🌱
+        </div>
+      </div>
+
+      <form id="chat-form">
+        <input
+          id="question"
+          placeholder="Ask your farming question..."
+          autocomplete="off"
+          required
+        />
+
+        <button type="submit" title="Send">
+          <i class="ri-send-plane-fill"></i>
+        </button>
+
+        <button type="button" id="micBtn" title="Voice Input">🎤</button>
+
+        <select id="language">
+          <option value="English">English</option>
+          <option value="Hindi">Hindi</option>
+          <option value="Telugu">Telugu</option>
+        </select>
+
+        <label>
+          <input type="checkbox" id="voiceToggle" checked />
+          🔊 Voice
+        </label>
+      </form>
+    </div>
+
+    <script>
+      /* ---------- API URL ---------- */
+      const CHAT_API_URL = "/krishi-chatbot/api";
+
+      /* ---------- Elements ---------- */
+      const chatForm = document.getElementById("chat-form");
+      const input = document.getElementById("question");
+      const chat = document.getElementById("response");
+      const micBtn = document.getElementById("micBtn");
+      const languageSelect = document.getElementById("language");
+      const voiceToggle = document.getElementById("voiceToggle");
+
+      /* ---------- Helpers ---------- */
+      function getLangCode(lang) {
+        if (lang === "Hindi") return "hi-IN";
+        if (lang === "Telugu") return "te-IN";
+        return "en-IN";
+      }
+
+      function escapeHTML(text) {
+        const div = document.createElement("div");
+        div.textContent = text;
+        return div.innerHTML;
+      }
+
+      function scrollToBottom() {
+        chat.scrollTop = chat.scrollHeight;
+      }
+
+      function addMessage(text, type) {
+        const safeText = escapeHTML(text);
+
+        const msgClass = type === "user" ? "user-msg" : "bot-msg";
+
+        chat.innerHTML += `
+        <div class="${msgClass}">
+          ${safeText}
+        </div>
+      `;
+
+        scrollToBottom();
+      }
+
+      function showTyping() {
+        removeTyping();
+
+        chat.innerHTML += `
+        <div class="typing-msg" id="typingMsg">
+          <div class="typing-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      `;
+
+        scrollToBottom();
+      }
+
+      function removeTyping() {
+        const typingMsg = document.getElementById("typingMsg");
+
+        if (typingMsg) {
+          typingMsg.remove();
+        }
+      }
+
+      function speakText(text, lang) {
+        if (!voiceToggle.checked) return;
+        if (!("speechSynthesis" in window)) return;
+
+        window.speechSynthesis.cancel();
+
+        const speech = new SpeechSynthesisUtterance(text);
+        speech.lang = getLangCode(lang);
+        speech.rate = 0.95;
+        speech.pitch = 1;
+
+        window.speechSynthesis.speak(speech);
+      }
+
+      function getFallbackReply(question, language) {
+        const q = question.toLowerCase();
+
+        let reply =
+          "I am your farming assistant. Please ask about crop, fertilizer, soil, disease, irrigation, pesticide, or weather.";
+
+        if (
+          q.includes("rice") ||
+          q.includes("paddy") ||
+          q.includes("dhaan") ||
+          q.includes("धान")
+        ) {
+          reply =
+            "Rice crop ke liye proper water management, balanced NPK fertilizer, and disease monitoring important hai. Brown spot ya leaf blight dikhe to infected leaves remove karein aur local expert se spray dose confirm karein.";
+        } else if (
+          q.includes("wheat") ||
+          q.includes("gehu") ||
+          q.includes("गेहूं")
+        ) {
+          reply =
+            "Wheat crop ke liye cool climate, timely irrigation, and nitrogen fertilizer important hai. Tillering stage aur grain filling stage par irrigation ka dhyan rakhein.";
+        } else if (
+          q.includes("fertilizer") ||
+          q.includes("urea") ||
+          q.includes("dap") ||
+          q.includes("khad")
+        ) {
+          reply =
+            "Fertilizer soil test ke according use karna best hai. Nitrogen ke liye urea, phosphorus ke liye DAP, aur potassium ke liye potash use hota hai. Exact dose crop aur soil condition par depend karti hai.";
+        } else if (
+          q.includes("soil") ||
+          q.includes("mitti") ||
+          q.includes("ph")
+        ) {
+          reply =
+            "Soil health improve karne ke liye compost, vermicompost, crop rotation, and soil testing important hai. Most crops ke liye pH 6.0 to 7.5 suitable hota hai.";
+        } else if (
+          q.includes("pesticide") ||
+          q.includes("spray") ||
+          q.includes("dawa") ||
+          q.includes("pest")
+        ) {
+          reply =
+            "Pesticide use karne se pehle pest ya disease identify karein. Spray morning ya evening me karein. Rain aur tez hawa me spray avoid karein. Exact chemical dose local agriculture expert se confirm karein.";
+        } else if (
+          q.includes("weather") ||
+          q.includes("rain") ||
+          q.includes("barish") ||
+          q.includes("mausam")
+        ) {
+          reply =
+            "Weather ke basis par irrigation, spraying aur harvesting plan karein. Rain ke time spray avoid karein, high humidity me fungal disease ka risk badhta hai.";
+        }
+
+        if (language === "Hindi") {
+          return "किसान मित्र, " + reply;
+        }
+
+        if (language === "Telugu") {
+          return "Farmer friend, " + reply;
+        }
+
+        return reply;
+      }
+
+      /* ---------- Chat Submit ---------- */
+      chatForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const language = languageSelect.value;
+        const text = input.value.trim();
+
+        if (!text) return;
+
+        addMessage(text, "user");
+
+        input.value = "";
+        input.focus();
+
+        showTyping();
+
+        try {
+          const response = await fetch(CHAT_API_URL, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              message: text,
+              language: language,
+            }),
+          });
+
+          const data = await response.json();
+
+          removeTyping();
+
+          const botReply =
+            data && data.reply ? data.reply : getFallbackReply(text, language);
+
+          addMessage(botReply, "bot");
+          speakText(botReply, language);
+        } catch (error) {
+          removeTyping();
+
+          const fallback = getFallbackReply(text, language);
+
+          addMessage(fallback, "bot");
+          speakText(fallback, language);
+
+          console.error("Chat API error:", error);
+        }
+      });
+
+      /* ---------- Voice Input ---------- */
+      let recognition;
+
+      if (
+        "webkitSpeechRecognition" in window ||
+        "SpeechRecognition" in window
+      ) {
+        const SpeechRecognition =
+          window.SpeechRecognition || window.webkitSpeechRecognition;
+
+        recognition = new SpeechRecognition();
+        recognition.continuous = false;
+        recognition.interimResults = false;
+
+        recognition.onstart = () => {
+          micBtn.classList.add("listening");
+          micBtn.textContent = "🎧";
+        };
+
+        recognition.onresult = (event) => {
+          const transcript = event.results[0][0].transcript;
+          input.value = transcript;
+          input.focus();
+        };
+
+        recognition.onerror = () => {
+          addMessage(
+            "Voice input me problem aa rahi hai. Please type karke try karein.",
+            "bot",
+          );
+        };
+
+        recognition.onend = () => {
+          micBtn.classList.remove("listening");
+          micBtn.textContent = "🎤";
+        };
+      } else {
+        micBtn.title = "Voice input not supported in this browser";
+      }
+
+      micBtn.addEventListener("click", () => {
+        if (!recognition) {
+          addMessage(
+            "Aapke browser me voice input support nahi hai. Chrome browser use karein.",
+            "bot",
+          );
+          return;
+        }
+
+        const language = languageSelect.value;
+        recognition.lang = getLangCode(language);
+        recognition.start();
+      });
+    </script>
+  </body>
+</html>

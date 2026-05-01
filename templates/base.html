@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#16a34a" />
+
+    <meta
+      name="description"
+      content="AgriTech Solution is an AI-powered smart farming platform for crop recommendation, fertilizer guidance, disease detection, and weather insights."
+    />
+
+    <title>{% block title %}AgriTech Solution{% endblock %}</title>
+
+    <link
+      rel="icon"
+      href="{{ url_for('static', filename='images/logo.png') }}"
+      type="image/png"
+    />
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/auth.css') }}"
+    />
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/dashboard.css') }}"
+    />
+
+    {% block extra_css %}{% endblock %}
+  </head>
+
+  <body>
+    {% include 'components/navbar.html' %}
+
+    <main class="main-container">
+      {% include 'components/flash_messages.html' %} {% block content %}{%
+      endblock %}
+    </main>
+
+    {% include 'components/footer.html' %}
+
+    <script>
+      function toggleDropdown(event) {
+        event.stopPropagation();
+
+        const dropdown = event.currentTarget.closest(".nav-dropdown");
+        if (!dropdown) return;
+
+        document.querySelectorAll(".nav-dropdown.active").forEach((item) => {
+          if (item !== dropdown) {
+            item.classList.remove("active");
+          }
+        });
+
+        dropdown.classList.toggle("active");
+      }
+
+      document.addEventListener("click", function () {
+        document
+          .querySelectorAll(".nav-dropdown.active")
+          .forEach((dropdown) => {
+            dropdown.classList.remove("active");
+          });
+      });
+    </script>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+    <script>
+      const translations = {
+        en: {
+          brandText: "AgriTech Solution",
+
+          navHome: "Home",
+          navDashboard: "Dashboard",
+          navCrop: "Crop",
+          navFertilizer: "Fertilizer",
+          navDisease: "Disease",
+          navWeather: "Weather",
+          navProfile: "Profile",
+          navLogout: "Logout",
+          navRegister: "Register",
+          navLogin: "Login",
+
+          homeBadge:
+            "AgriTech Solution is AI Platform for Smart Farming Support",
+          homeHeroTitle: "AgriTech Solution",
+          homeHeroDesc:
+            "Make better farming decisions with AI-based crop recommendation, fertilizer guidance, and rice leaf disease detection. Designed to help farmers improve yield, reduce crop loss, and use resources smartly.",
+          getStarted: "Get Started",
+          goDashboard: "Go to Dashboard",
+          exploreServices: "Explore Services",
+
+          homeHighlight1Title: "Crop Prediction",
+          homeHighlight1Desc:
+            "Recommend the best crop based on soil and weather conditions.",
+          homeHighlight2Title: "Fertilizer Advice",
+          homeHighlight2Desc:
+            "Get smart fertilizer suggestions for better soil health.",
+          homeHighlight3Title: "Disease Detection",
+          homeHighlight3Desc:
+            "Detect rice leaf disease from image upload using AI.",
+
+          stat1: "AI Modules",
+          stat2: "Smart Assistance",
+          stat3: "Farmer Friendly Interface",
+          stat4: "Instant Predictions",
+
+          servicesTitle: "Our Smart Agriculture Services",
+          servicesDesc:
+            "Powerful AI tools built to support farmers in crop planning, soil care, and plant disease monitoring.",
+          service1Title: "Crop Recommendation",
+          service1Desc:
+            "Predict the most suitable crop using Nitrogen, Phosphorus, Potassium, temperature, humidity, pH, and rainfall values.",
+          service1List1: "Soil nutrient based recommendation",
+          service1List2: "Climate-aware decision support",
+          service1List3: "Helps in better farm planning",
+
+          service2Title: "Fertilizer Recommendation",
+          service2Desc:
+            "Get fertilizer suggestions according to crop type, nutrient values, soil condition, moisture, and temperature.",
+          service2List1: "Smart nutrient balancing",
+          service2List2: "Improves soil productivity",
+          service2List3: "Reduces unnecessary fertilizer use",
+
+          service3Title: "Disease Detection",
+          service3Desc:
+            "Upload rice leaf images and identify disease using a deep learning MobileNet-based detection model.",
+          service3List1: "Image-based analysis",
+          service3List2: "Fast disease identification",
+          service3List3: "Supports early treatment decisions",
+
+          benefitsTitle: "Why Farmers Need AgroSmart AI",
+          benefitsDesc:
+            "Built to make agriculture more efficient, intelligent, and reliable.",
+          benefit1Title: "Better Yield Planning",
+          benefit1Desc:
+            "Choose the right crop according to land and climate conditions for improved output.",
+          benefit2Title: "Reduced Crop Loss",
+          benefit2Desc:
+            "Early disease detection helps farmers take timely action before major damage happens.",
+          benefit3Title: "Smart Resource Usage",
+          benefit3Desc:
+            "Use fertilizer only where required and improve nutrient management.",
+          benefit4Title: "Easy Decision Making",
+          benefit4Desc:
+            "Get instant AI guidance in a simple format without technical complexity.",
+
+          workflowTitle: "How It Works",
+          workflowDesc: "Simple process for farmers to use AI in agriculture.",
+          workflow1Title: "Enter Farm Data",
+          workflow1Desc:
+            "Add soil nutrients, temperature, humidity, rainfall, or other required agricultural values.",
+          workflow2Title: "Run AI Model",
+          workflow2Desc:
+            "Our trained machine learning and deep learning models analyze the input.",
+          workflow3Title: "Get Smart Output",
+          workflow3Desc:
+            "Receive crop recommendation, fertilizer advice, or disease prediction instantly.",
+
+          trustTitle: "Built for Practical Farming Support",
+          trustDesc:
+            "AgroSmart AI focuses on real farming problems and provides easy-to-use AI solutions for decision support.",
+          trust1Title: "Farmer Friendly",
+          trust1Desc: "Clean and simple interface for quick use.",
+          trust2Title: "AI-Based Analysis",
+          trust2Desc: "Data-driven recommendations for smarter agriculture.",
+          trust3Title: "Modern Technology",
+          trust3Desc: "Uses machine learning and deep learning models.",
+
+          ctaTitle: "Start Smart Farming with AgroSmart AI",
+          ctaDesc:
+            "Register now and use AI to improve crop selection, fertilizer planning, and disease detection for your farm.",
+          createAccount: "Create Account",
+
+          dashBadge: "AgriTech Solution",
+          dashWelcome: "Welcome, Farmer",
+          dashDesc:
+            "Smart farming dashboard for crop planning, fertilizer advice, disease detection, and field insights.",
+
+          cropPlanning: "Crop Planning",
+          cropPlanningDesc: "Smart crop guidance for better farming decisions.",
+          diseaseAlert: "Disease Alert",
+          diseaseAlertDesc:
+            "Quick leaf analysis to support healthy crop growth.",
+
+          totalPredictions: "Total Predictions",
+          totalPredictionsDesc: "All crop, fertilizer and disease analysis",
+          successfulRecommendations: "Successful Recommendations",
+          successfulRecommendationsDesc:
+            "Useful AI-based recommendations delivered",
+          diseaseDetections: "Disease Detections",
+          diseaseDetectionsDesc: "Leaf disease checks completed",
+          farmerStatus: "Farmer Status",
+          active: "Active",
+          farmerStatusDesc: "System ready for smart farming support",
+
+          cropRec: "Crop Recommendation",
+          cropRecDesc:
+            "Get the best crop suggestion based on Nitrogen, Phosphorus, Potassium, humidity, pH, temperature, and rainfall.",
+          openCrop: "Open Crop Module",
+
+          fertilizerRec: "Fertilizer Recommendation",
+          fertilizerRecDesc:
+            "Find the right fertilizer, quantity, and nutrient-based recommendation for your crop and soil condition.",
+          openFertilizer: "Open Fertilizer Module",
+
+          diseaseDetection: "Disease Detection",
+          diseaseDetectionDesc:
+            "Upload crop leaf images and detect possible disease conditions using your MobileNet-based model.",
+          openDisease: "Open Disease Module",
+
+          weatherInsight: "Weather Insight",
+          weatherInsightDesc:
+            "Check temperature, rainfall, humidity, and planning support for better crop management.",
+          openWeather: "Open Weather Module",
+
+          soilHealthTips: "Soil Health Tips",
+          tip1: "Check soil nutrients before sowing.",
+          tip2: "Maintain balanced NPK ratio.",
+          tip3: "Use fertilizer in proper stages.",
+          tip4: "Monitor pH and irrigation regularly.",
+
+          farmerAdvisory: "Farmer Advisory",
+          adv1: "Run crop prediction before planting.",
+          adv2: "Use fertilizer recommendation after soil input.",
+          adv3: "Upload leaf image if plant symptoms appear.",
+          adv4: "Keep records of previous analysis for better planning.",
+
+          recentActivity: "Recent Activity",
+          recentActivityDesc:
+            "Your future crop history, fertilizer reports, and disease analysis results can be shown here.",
+          noRecentActivity: "No recent activity available yet.",
+
+          cropPageBadge: "AI Crop Recommendation",
+          cropPageTitle: "Crop Recommendation",
+          cropPageDesc:
+            "Enter soil nutrients and weather values to get the best crop suggestion for smart farming decisions.",
+          cropFormTitle: "Enter Crop Parameters",
+          cropFormDesc:
+            "Fill all values carefully for better crop recommendation.",
+          predictCrop: "Predict Crop",
+          predictionResult: "Prediction Result",
+          recommendedCrop: "Recommended Crop",
+          modelAccuracy: "Model Accuracy",
+          resultNote: "Note",
+          noPrediction: "No Prediction Yet",
+          noPredictionDesc:
+            "Enter soil and weather values, then click Predict Crop to get the recommended crop.",
+
+          fertilizerPageBadge: "Smart Fertilizer Recommendation",
+          fertilizerPageTitle: "Fertilizer Recommendation",
+          fertilizerPageDesc:
+            "Enter crop, soil nutrients, moisture, and temperature values to get the best fertilizer recommendation.",
+          diseasePageBadge: "AI Leaf Disease Detection",
+          diseasePageTitle: "Disease Detection",
+          diseasePageDesc:
+            "Upload a crop leaf image and let the AI model analyze possible disease status, prediction, and confidence score.",
+        },
+
+        hi: {
+          brandText: "एग्रो टेक सॉल्यूशन",
+
+          navHome: "होम",
+          navDashboard: "डैशबोर्ड",
+          navCrop: "फसल",
+          navFertilizer: "उर्वरक",
+          navDisease: "रोग",
+          navWeather: "मौसम",
+          navProfile: "प्रोफाइल",
+          navLogout: "लॉगआउट",
+          navRegister: "रजिस्टर",
+          navLogin: "लॉगिन",
+
+          homeBadge:
+            "एग्रो टेक सॉल्यूशन स्मार्ट खेती सहायता के लिए AI प्लेटफॉर्म है",
+          homeHeroTitle: "एग्रो टेक सॉल्यूशन",
+          homeHeroDesc:
+            "AI आधारित फसल सिफारिश, उर्वरक सलाह और चावल की पत्ती रोग पहचान के साथ बेहतर खेती निर्णय लें। यह किसानों को उत्पादन बढ़ाने, फसल नुकसान कम करने और संसाधनों का सही उपयोग करने में मदद करता है।",
+          getStarted: "शुरू करें",
+          goDashboard: "डैशबोर्ड पर जाएँ",
+          exploreServices: "सेवाएँ देखें",
+
+          homeHighlight1Title: "फसल भविष्यवाणी",
+          homeHighlight1Desc:
+            "मिट्टी और मौसम की स्थिति के आधार पर सर्वोत्तम फसल सुझाएँ।",
+          homeHighlight2Title: "उर्वरक सलाह",
+          homeHighlight2Desc:
+            "बेहतर मिट्टी स्वास्थ्य के लिए स्मार्ट उर्वरक सुझाव प्राप्त करें।",
+          homeHighlight3Title: "रोग पहचान",
+          homeHighlight3Desc:
+            "AI का उपयोग करके इमेज अपलोड से चावल की पत्ती रोग पहचानें।",
+
+          stat1: "AI मॉड्यूल",
+          stat2: "स्मार्ट सहायता",
+          stat3: "किसान अनुकूल इंटरफेस",
+          stat4: "तुरंत भविष्यवाणी",
+
+          servicesTitle: "हमारी स्मार्ट कृषि सेवाएँ",
+          servicesDesc:
+            "फसल योजना, मिट्टी देखभाल और पौधों के रोग निगरानी में किसानों की सहायता के लिए शक्तिशाली AI टूल।",
+          service1Title: "फसल सिफारिश",
+          service1Desc:
+            "नाइट्रोजन, फॉस्फोरस, पोटैशियम, तापमान, आर्द्रता, pH और वर्षा के आधार पर उपयुक्त फसल की भविष्यवाणी करें।",
+          service1List1: "मिट्टी पोषक तत्व आधारित सिफारिश",
+          service1List2: "जलवायु आधारित निर्णय सहायता",
+          service1List3: "बेहतर खेत योजना में मदद",
+
+          service2Title: "उर्वरक सिफारिश",
+          service2Desc:
+            "फसल प्रकार, पोषक तत्व, मिट्टी स्थिति, नमी और तापमान के अनुसार उर्वरक सुझाव प्राप्त करें।",
+          service2List1: "स्मार्ट पोषक तत्व संतुलन",
+          service2List2: "मिट्टी उत्पादकता में सुधार",
+          service2List3: "अनावश्यक उर्वरक उपयोग कम करता है",
+
+          service3Title: "रोग पहचान",
+          service3Desc:
+            "चावल की पत्ती की इमेज अपलोड करें और MobileNet आधारित डीप लर्निंग मॉडल से रोग पहचानें।",
+          service3List1: "इमेज आधारित विश्लेषण",
+          service3List2: "तेज रोग पहचान",
+          service3List3: "जल्दी उपचार निर्णय में सहायता",
+
+          benefitsTitle: "किसानों को AgroSmart AI की आवश्यकता क्यों है",
+          benefitsDesc:
+            "खेती को अधिक कुशल, बुद्धिमान और भरोसेमंद बनाने के लिए बनाया गया।",
+          benefit1Title: "बेहतर उत्पादन योजना",
+          benefit1Desc:
+            "बेहतर उत्पादन के लिए भूमि और जलवायु के अनुसार सही फसल चुनें।",
+          benefit2Title: "फसल नुकसान में कमी",
+          benefit2Desc:
+            "जल्दी रोग पहचान किसानों को बड़े नुकसान से पहले समय पर कार्यवाही करने में मदद करती है।",
+          benefit3Title: "संसाधनों का स्मार्ट उपयोग",
+          benefit3Desc:
+            "जहाँ आवश्यकता हो वहीं उर्वरक का उपयोग करें और पोषक प्रबंधन सुधारें।",
+          benefit4Title: "आसान निर्णय लेना",
+          benefit4Desc:
+            "तकनीकी जटिलता के बिना सरल प्रारूप में तुरंत AI मार्गदर्शन प्राप्त करें।",
+
+          workflowTitle: "यह कैसे काम करता है",
+          workflowDesc:
+            "किसानों के लिए कृषि में AI उपयोग करने की सरल प्रक्रिया।",
+          workflow1Title: "खेत डेटा दर्ज करें",
+          workflow1Desc:
+            "मिट्टी पोषक तत्व, तापमान, आर्द्रता, वर्षा या अन्य आवश्यक कृषि मान जोड़ें।",
+          workflow2Title: "AI मॉडल चलाएँ",
+          workflow2Desc:
+            "हमारे प्रशिक्षित मशीन लर्निंग और डीप लर्निंग मॉडल इनपुट का विश्लेषण करते हैं।",
+          workflow3Title: "स्मार्ट आउटपुट प्राप्त करें",
+          workflow3Desc:
+            "फसल सिफारिश, उर्वरक सलाह या रोग भविष्यवाणी तुरंत प्राप्त करें।",
+
+          trustTitle: "व्यावहारिक खेती सहायता के लिए बनाया गया",
+          trustDesc:
+            "AgroSmart AI वास्तविक खेती समस्याओं पर ध्यान देता है और आसान AI समाधान प्रदान करता है।",
+          trust1Title: "किसान अनुकूल",
+          trust1Desc: "तेज उपयोग के लिए साफ और सरल इंटरफेस।",
+          trust2Title: "AI आधारित विश्लेषण",
+          trust2Desc: "स्मार्ट खेती के लिए डेटा आधारित सिफारिशें।",
+          trust3Title: "आधुनिक तकनीक",
+          trust3Desc: "मशीन लर्निंग और डीप लर्निंग मॉडल का उपयोग।",
+
+          ctaTitle: "AgroSmart AI के साथ स्मार्ट खेती शुरू करें",
+          ctaDesc:
+            "अभी रजिस्टर करें और अपनी खेती के लिए फसल चयन, उर्वरक योजना और रोग पहचान में AI का उपयोग करें।",
+          createAccount: "अकाउंट बनाएँ",
+
+          dashBadge: "कृषि AI पैनल",
+          dashWelcome: "स्वागत है, किसान",
+          dashDesc:
+            "फसल योजना, उर्वरक सलाह, रोग पहचान और खेत संबंधी जानकारी के लिए स्मार्ट फार्मिंग डैशबोर्ड।",
+
+          cropPlanning: "फसल योजना",
+          cropPlanningDesc:
+            "बेहतर खेती निर्णयों के लिए स्मार्ट फसल मार्गदर्शन।",
+          diseaseAlert: "रोग चेतावनी",
+          diseaseAlertDesc:
+            "स्वस्थ फसल वृद्धि के लिए पत्तियों का त्वरित विश्लेषण।",
+
+          totalPredictions: "कुल भविष्यवाणियाँ",
+          totalPredictionsDesc: "सभी फसल, उर्वरक और रोग विश्लेषण",
+          successfulRecommendations: "सफल सिफारिशें",
+          successfulRecommendationsDesc:
+            "उपयोगी AI आधारित सिफारिशें प्रदान की गईं",
+          diseaseDetections: "रोग पहचान",
+          diseaseDetectionsDesc: "पत्तियों की रोग जांच पूर्ण हुई",
+          farmerStatus: "किसान स्थिति",
+          active: "सक्रिय",
+          farmerStatusDesc: "सिस्टम स्मार्ट खेती सहायता के लिए तैयार है",
+
+          cropRec: "फसल सिफारिश",
+          cropRecDesc:
+            "नाइट्रोजन, फॉस्फोरस, पोटैशियम, आर्द्रता, pH, तापमान और वर्षा के आधार पर सर्वोत्तम फसल सुझाव प्राप्त करें।",
+          openCrop: "फसल मॉड्यूल खोलें",
+
+          fertilizerRec: "उर्वरक सिफारिश",
+          fertilizerRecDesc:
+            "अपनी फसल और मिट्टी की स्थिति के अनुसार सही उर्वरक, मात्रा और पोषक तत्व आधारित सिफारिश प्राप्त करें।",
+          openFertilizer: "उर्वरक मॉड्यूल खोलें",
+
+          diseaseDetection: "रोग पहचान",
+          diseaseDetectionDesc:
+            "अपनी फसल की पत्ती की तस्वीर अपलोड करें और MobileNet आधारित मॉडल से संभावित रोग पहचानें।",
+          openDisease: "रोग मॉड्यूल खोलें",
+
+          weatherInsight: "मौसम जानकारी",
+          weatherInsightDesc:
+            "बेहतर फसल प्रबंधन के लिए तापमान, वर्षा, आर्द्रता और योजना सहायता प्राप्त करें।",
+          openWeather: "मौसम मॉड्यूल खोलें",
+
+          soilHealthTips: "मिट्टी स्वास्थ्य सुझाव",
+          tip1: "बुवाई से पहले मिट्टी के पोषक तत्व जांचें।",
+          tip2: "संतुलित NPK अनुपात बनाए रखें।",
+          tip3: "उर्वरक सही चरणों में उपयोग करें।",
+          tip4: "pH और सिंचाई की नियमित निगरानी करें।",
+
+          farmerAdvisory: "किसान सलाह",
+          adv1: "बुवाई से पहले फसल भविष्यवाणी चलाएँ।",
+          adv2: "मिट्टी इनपुट के बाद उर्वरक सिफारिश का उपयोग करें।",
+          adv3: "यदि पौधों में लक्षण दिखें तो पत्ती की तस्वीर अपलोड करें।",
+          adv4: "बेहतर योजना के लिए पिछले विश्लेषण का रिकॉर्ड रखें।",
+
+          recentActivity: "हाल की गतिविधि",
+          recentActivityDesc:
+            "भविष्य में आपकी फसल, उर्वरक और रोग विश्लेषण रिपोर्ट यहाँ दिखाई जा सकती हैं।",
+          noRecentActivity: "अभी कोई हाल की गतिविधि उपलब्ध नहीं है।",
+
+          cropPageBadge: "AI फसल सिफारिश",
+          cropPageTitle: "फसल सिफारिश",
+          cropPageDesc:
+            "स्मार्ट खेती निर्णयों के लिए सर्वोत्तम फसल सुझाव पाने हेतु मिट्टी पोषक तत्व और मौसम मान दर्ज करें।",
+          cropFormTitle: "फसल पैरामीटर दर्ज करें",
+          cropFormDesc: "बेहतर फसल सिफारिश के लिए सभी मान ध्यान से भरें।",
+          predictCrop: "फसल भविष्यवाणी करें",
+          predictionResult: "भविष्यवाणी परिणाम",
+          recommendedCrop: "अनुशंसित फसल",
+          modelAccuracy: "मॉडल सटीकता",
+          resultNote: "नोट",
+          noPrediction: "अभी कोई भविष्यवाणी नहीं",
+          noPredictionDesc:
+            "मिट्टी और मौसम मान दर्ज करें, फिर अनुशंसित फसल पाने के लिए Predict Crop पर क्लिक करें।",
+
+          fertilizerPageBadge: "स्मार्ट उर्वरक सिफारिश",
+          fertilizerPageTitle: "उर्वरक सिफारिश",
+          fertilizerPageDesc:
+            "सर्वोत्तम उर्वरक सिफारिश पाने के लिए फसल, मिट्टी पोषक तत्व, नमी और तापमान मान दर्ज करें।",
+          diseasePageBadge: "AI पत्ती रोग पहचान",
+          diseasePageTitle: "रोग पहचान",
+          diseasePageDesc:
+            "फसल की पत्ती की तस्वीर अपलोड करें और AI मॉडल से रोग स्थिति, भविष्यवाणी और कॉन्फिडेंस स्कोर प्राप्त करें।",
+        },
+      };
+
+      function changeLanguage() {
+        const languageSelect = document.getElementById("languageSelect");
+        if (!languageSelect) return;
+
+        const lang = languageSelect.value;
+        const textSet = translations[lang] || translations.en;
+
+        document.querySelectorAll("[data-i18n]").forEach((element) => {
+          const key = element.getAttribute("data-i18n");
+
+          if (textSet[key]) {
+            element.innerText = textSet[key];
+          }
+        });
+
+        document.documentElement.lang = lang;
+        localStorage.setItem("selectedLanguage", lang);
+      }
+
+      function toggleMenu() {
+        const navLinks = document.getElementById("navLinks");
+        if (!navLinks) return;
+
+        navLinks.classList.toggle("show");
+      }
+
+      document.addEventListener("click", function (event) {
+        const navLinks = document.getElementById("navLinks");
+        const menuToggle = document.querySelector(".menu-toggle");
+
+        if (!navLinks || !menuToggle) return;
+
+        const isClickInsideMenu = navLinks.contains(event.target);
+        const isClickOnToggle = menuToggle.contains(event.target);
+
+        if (
+          navLinks.classList.contains("show") &&
+          !isClickInsideMenu &&
+          !isClickOnToggle
+        ) {
+          navLinks.classList.remove("show");
+        }
+      });
+
+      window.addEventListener("DOMContentLoaded", function () {
+        const languageSelect = document.getElementById("languageSelect");
+
+        if (languageSelect) {
+          const savedLang = localStorage.getItem("selectedLanguage") || "en";
+          languageSelect.value = savedLang;
+          changeLanguage();
+        }
+      });
+    </script>
+
+    {% block extra_js %}{% endblock %}
+  </body>
+</html>

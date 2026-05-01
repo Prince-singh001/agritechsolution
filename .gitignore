@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+
+# Flask
+instance/
+.webassets-cache
+
+# Environment
+.env
+
+# Uploads
+static/uploads/
+
+# Database
+*.db
+*.sqlite3
+
+# ML / Model
+*.h5
+*.pkl
+*.joblib
+*.pth
+*.pt
+models/
+checkpoints/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

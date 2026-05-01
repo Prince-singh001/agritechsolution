@@ -1,0 +1,83 @@
+{% extends 'base.html' %} {% block title %}Register | AgroSolution{% endblock %}
+{% block content %}
+<div class="auth-container register-page">
+  <div class="auth-wrapper register-wrapper">
+    <div class="auth-info-card register-info-card">
+      <span class="auth-badge">🌱 Join Smart Farming</span>
+
+      <h1>Create Your AgroSolution Account</h1>
+
+      <p>
+        Register now to access crop recommendation, fertilizer guidance, rice
+        leaf disease detection, weather prediction, and smart farming support.
+      </p>
+
+      <div class="auth-feature-list">
+        <div class="auth-feature-item">
+          <span>✅</span>
+          <p>Personalized smart farming dashboard</p>
+        </div>
+
+        <div class="auth-feature-item">
+          <span>✅</span>
+          <p>AI-based crop and fertilizer suggestions</p>
+        </div>
+
+        <div class="auth-feature-item">
+          <span>✅</span>
+          <p>Weather-aware farm planning support</p>
+        </div>
+      </div>
+    </div>
+
+    <form class="auth-card register-card" method="POST">
+      <div class="auth-card-header">
+        <span class="auth-icon">📝</span>
+        <h2>Create Account</h2>
+        <p>Fill your details to start using AgroSolution</p>
+      </div>
+
+      <div class="input-group">
+        <label for="full_name">Full Name</label>
+        <input
+          type="text"
+          id="full_name"
+          name="full_name"
+          placeholder="Enter your full name"
+          required
+        />
+      </div>
+
+      <div class="input-group">
+        <label for="email">Email Address</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="Enter your email address"
+          required
+        />
+      </div>
+
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Create a password"
+          minlength="6"
+          required
+        />
+      </div>
+
+      <button type="submit" class="btn-primary full-width">Register</button>
+
+      <p class="auth-switch-text">
+        Already have an account?
+        <a href="{{ url_for('login') }}">Login</a>
+      </p>
+    </form>
+  </div>
+</div>
+{% endblock %}

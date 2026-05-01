@@ -1,0 +1,510 @@
+{% extends 'base.html' %} {% block title %}Dashboard | AgriSolution{% endblock
+%} {% block content %}
+
+<section class="dashboard-hero">
+  <div class="hero-bg-shape shape-one"></div>
+  <div class="hero-bg-shape shape-two"></div>
+
+  <div class="dashboard-hero-content">
+    <!-- LEFT HERO -->
+    <div class="dashboard-hero-left">
+      <div class="dashboard-badge">
+        <span>🌾 AgriTech Solution</span>
+      </div>
+
+      <h1>Welcome, {{ user_name if user_name else 'Farmer' }}</h1>
+
+      <p>
+        Manage crop prediction, fertilizer recommendation, disease detection,
+        live weather insights, and farm advisory from one smart dashboard.
+      </p>
+
+      <div class="hero-actions">
+        <a
+          href="{{ url_for('prediction.crop_prediction') }}"
+          class="hero-btn primary"
+        >
+          Start Crop Prediction
+        </a>
+
+        <a
+          href="{{ url_for('prediction.fertilizer_prediction') }}"
+          class="hero-btn secondary"
+        >
+          Fertilizer Advice
+        </a>
+      </div>
+
+      <div class="hero-mini-grid">
+        <div class="hero-mini-card">
+          <span>🌱</span>
+          <div>
+            <h4>Smart Planning</h4>
+            <p>Make better crop decisions using soil and climate data.</p>
+          </div>
+        </div>
+
+        <div class="hero-mini-card">
+          <span>🍃</span>
+          <div>
+            <h4>Plant Health</h4>
+            <p>Detect crop disease early through image analysis.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT LATEST INPUT CARD -->
+    <div class="latest-input-card">
+      <div class="latest-card-header">
+        <div class="latest-icon">📊</div>
+        <div>
+          <h3>Latest Input Data</h3>
+          <p>Recent soil, weather and prediction values</p>
+        </div>
+      </div>
+
+      {% if recent_predictions %} {% set latest = recent_predictions[0] %}
+
+      <div class="input-data-grid">
+        <div class="input-data-box">
+          <span>Temperature</span>
+          <strong>
+            {% if latest.input_data %} {{ latest.input_data.get("Temperature",
+            latest.input_data.get("temperature", "N/A")) }}°C {% else %} N/A {%
+            endif %}
+          </strong>
+        </div>
+
+        <div class="input-data-box">
+          <span>Humidity</span>
+          <strong>
+            {% if latest.input_data %} {{ latest.input_data.get("Humidity",
+            latest.input_data.get("humidity", "N/A")) }}% {% else %} N/A {%
+            endif %}
+          </strong>
+        </div>
+
+        <div class="input-data-box">
+          <span>Soil Moisture</span>
+          <strong>
+            {% if latest.input_data %} {{ latest.input_data.get("Moisture",
+            latest.input_data.get("moisture", "N/A")) }}% {% else %} N/A {%
+            endif %}
+          </strong>
+        </div>
+
+        <div class="input-data-box">
+          <span>Prediction Type</span>
+          <strong
+            >{{ latest.prediction_type if latest.prediction_type else "N/A"
+            }}</strong
+          >
+        </div>
+      </div>
+
+      <div class="latest-result-card">
+        <div class="result-title">
+          <span>✅</span>
+          <h4>Latest Result</h4>
+        </div>
+
+        {% if latest.result is mapping %} {% if latest.result["Recommended
+        Crop"] %}
+        <div class="result-main">
+          <span>Recommended Crop</span>
+          <strong>{{ latest.result["Recommended Crop"] }}</strong>
+        </div>
+        {% elif latest.result.prediction %}
+        <div class="result-main">
+          <span>Prediction</span>
+          <strong>{{ latest.result.prediction }}</strong>
+        </div>
+        {% elif latest.result.result %}
+        <div class="result-main">
+          <span>Result</span>
+          <strong>{{ latest.result.result }}</strong>
+        </div>
+        {% elif latest.result.label %}
+        <div class="result-main">
+          <span>Label</span>
+          <strong>{{ latest.result.label }}</strong>
+        </div>
+        {% elif latest.result.class %}
+        <div class="result-main">
+          <span>Class</span>
+          <strong>{{ latest.result.class }}</strong>
+        </div>
+        {% else %}
+        <div class="result-main small-result">
+          <span>Result Data</span>
+          <strong>{{ latest.result }}</strong>
+        </div>
+        {% endif %}
+
+        <div class="result-details-grid">
+          {% if latest.result.soil_n %}
+          <div>
+            <span>Nitrogen</span>
+            <strong>{{ latest.result.soil_n }}</strong>
+          </div>
+          {% endif %} {% if latest.result.soil_p %}
+          <div>
+            <span>Phosphorus</span>
+            <strong>{{ latest.result.soil_p }}</strong>
+          </div>
+          {% endif %} {% if latest.result.soil_k %}
+          <div>
+            <span>Potassium</span>
+            <strong>{{ latest.result.soil_k }}</strong>
+          </div>
+          {% endif %} {% if latest.result.ph %}
+          <div>
+            <span>pH Level</span>
+            <strong>{{ latest.result.ph }}</strong>
+          </div>
+          {% endif %} {% if latest.result.rainfall %}
+          <div>
+            <span>Rainfall</span>
+            <strong>{{ latest.result.rainfall }}</strong>
+          </div>
+          {% endif %} {% if latest.result.model_accuracy %}
+          <div>
+            <span>Accuracy</span>
+            <strong>{{ latest.result.model_accuracy }}%</strong>
+          </div>
+          {% endif %} {% if latest.result.confidence %}
+          <div>
+            <span>Confidence</span>
+            <strong>{{ latest.result.confidence }}</strong>
+          </div>
+          {% endif %}
+        </div>
+
+        {% if latest.result.note %}
+        <p class="result-note">{{ latest.result.note }}</p>
+        {% endif %} {% else %}
+        <div class="result-main">
+          <span>Result</span>
+          <strong>{{ latest.result }}</strong>
+        </div>
+        {% endif %}
+      </div>
+
+      {% else %}
+
+      <div class="empty-state-card">
+        <span>📝</span>
+        <h4>No Input Data Yet</h4>
+        <p>
+          Run crop or fertilizer prediction to show temperature, humidity, soil
+          moisture and prediction result here.
+        </p>
+      </div>
+
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- STATS SECTION -->
+<section class="dashboard-stats">
+  <div class="stat-card">
+    <div class="stat-icon">📊</div>
+    <div>
+      <h3>Total Predictions</h3>
+      <p>{{ total_predictions if total_predictions is defined else 0 }}</p>
+      <span>All crop, fertilizer and disease analysis</span>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon">✅</div>
+    <div>
+      <h3>Successful Recommendations</h3>
+      <p>
+        {{ successful_recommendations if successful_recommendations is defined
+        else 0 }}
+      </p>
+      <span>AI-based useful recommendations delivered</span>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon">🍃</div>
+    <div>
+      <h3>Disease Detections</h3>
+      <p>{{ disease_detections if disease_detections is defined else 0 }}</p>
+      <span>Leaf disease checks completed</span>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon">🧑‍🌾</div>
+    <div>
+      <h3>Farmer Status</h3>
+      <p>Active</p>
+      <span>System ready for smart farming support</span>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE HEADING -->
+<section class="section-heading">
+  <span>Smart Farming Modules</span>
+  <h2>Real-time AI Farming Tools</h2>
+  <p>
+    Choose a module and get AI-powered insights for crop selection, fertilizer
+    usage, disease detection, and weather-based planning.
+  </p>
+</section>
+
+<!-- MODULES WITH IMAGES -->
+<section class="dashboard-grid">
+  <div class="dashboard-card module-card image-module-card">
+    <div class="module-image">
+      <img
+        src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=900&q=80"
+        alt="Crop Recommendation"
+      />
+    </div>
+
+    <div class="module-content">
+      <div class="module-top">
+        <div class="module-icon">🌾</div>
+        <span>Crop AI</span>
+      </div>
+
+      <h3>Crop Recommendation</h3>
+      <p>
+        Get the best crop suggestion using NPK values, humidity, pH,
+        temperature, and rainfall.
+      </p>
+
+      <a href="{{ url_for('prediction.crop_prediction') }}" class="card-btn">
+        Open Crop Module
+      </a>
+    </div>
+  </div>
+
+  <div class="dashboard-card module-card image-module-card">
+    <div class="module-image">
+      <img
+        src="https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=900&q=80"
+        alt="Fertilizer Recommendation"
+      />
+    </div>
+
+    <div class="module-content">
+      <div class="module-top">
+        <div class="module-icon">🧪</div>
+        <span>Soil Nutrition</span>
+      </div>
+
+      <h3>Fertilizer Recommendation</h3>
+      <p>
+        Find the right fertilizer and nutrient advice based on crop and soil
+        condition.
+      </p>
+
+      <a
+        href="{{ url_for('prediction.fertilizer_prediction') }}"
+        class="card-btn"
+      >
+        Open Fertilizer Module
+      </a>
+    </div>
+  </div>
+
+  <div class="dashboard-card module-card image-module-card">
+    <div class="module-image">
+      <img
+        src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&w=900&q=80"
+        alt="Disease Detection"
+      />
+    </div>
+
+    <div class="module-content">
+      <div class="module-top">
+        <div class="module-icon">🍃</div>
+        <span>Plant Health</span>
+      </div>
+
+      <h3>Disease Detection</h3>
+      <p>
+        Upload leaf images and detect possible crop disease using your AI model.
+      </p>
+
+      <a href="{{ url_for('prediction.disease_detection') }}" class="card-btn">
+        Open Disease Module
+      </a>
+    </div>
+  </div>
+
+  <div class="dashboard-card weather-card">
+    <div class="card-header">
+      <div>
+        <span>Live Weather</span>
+        <h3>Weather Insight</h3>
+      </div>
+      <div class="module-icon">🌦️</div>
+    </div>
+
+    {% if current_weather %}
+    <div class="weather-main">
+      <h2>{{ current_weather.temperature }}°C</h2>
+      <p>{{ current_weather.city }} • {{ current_weather.description }}</p>
+    </div>
+
+    <div class="weather-grid">
+      <div>
+        <span>Feels Like</span>
+        <strong>{{ current_weather.feels_like }}°C</strong>
+      </div>
+
+      <div>
+        <span>Humidity</span>
+        <strong>{{ current_weather.humidity }}%</strong>
+      </div>
+
+      <div>
+        <span>Wind</span>
+        <strong>{{ current_weather.wind_speed }} km/h</strong>
+      </div>
+
+      <div>
+        <span>Pressure</span>
+        <strong>{{ current_weather.pressure }} hPa</strong>
+      </div>
+    </div>
+
+    <p class="weather-note">
+      Use weather data for irrigation, spraying, harvesting, and field planning.
+    </p>
+
+    {% else %}
+    <div class="empty-weather">
+      <span>☁️</span>
+      <h4>No Live Data</h4>
+      <p>
+        Weather API is not connected. Add your OpenWeather API key in
+        <strong>.env</strong>.
+      </p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- ADVISORY SECTION -->
+<section class="dashboard-tips-grid">
+  <div class="dashboard-card tips-card advisory-card">
+    <div class="card-header">
+      <div>
+        <span>Soil Guide</span>
+        <h3>Soil Health Tips</h3>
+      </div>
+      <div class="module-icon">🌱</div>
+    </div>
+
+    <ul>
+      <li>Check soil nutrients before sowing.</li>
+      <li>Maintain balanced NPK ratio.</li>
+      <li>Use fertilizer in proper crop stages.</li>
+      <li>Monitor pH, rainfall and irrigation regularly.</li>
+    </ul>
+  </div>
+
+  <div class="dashboard-card tips-card advisory-card">
+    <div class="card-header">
+      <div>
+        <span>Planning Guide</span>
+        <h3>Farmer Advisory</h3>
+      </div>
+      <div class="module-icon">📋</div>
+    </div>
+
+    <ul>
+      <li>Run crop prediction before planting.</li>
+      <li>Use fertilizer recommendation after soil input.</li>
+      <li>Upload leaf image if plant symptoms appear.</li>
+      <li>Keep previous analysis records for better planning.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- RECENT ACTIVITY -->
+<section class="recent-activity-section">
+  <div class="dashboard-card activity-card">
+    <div class="card-header">
+      <div>
+        <span>History</span>
+        <h3>Recent Activity</h3>
+      </div>
+      <div class="module-icon">📈</div>
+    </div>
+
+    <p class="activity-desc">
+      Your crop history, fertilizer reports, and disease analysis results are
+      shown here.
+    </p>
+
+    {% if recent_predictions %}
+    <div class="activity-list">
+      {% for item in recent_predictions %}
+      <div class="activity-item">
+        <div class="activity-left">
+          {% if item.prediction_type == "Crop Prediction" %}
+          <div class="activity-icon">🌾</div>
+          {% elif item.prediction_type == "Fertilizer Recommendation" %}
+          <div class="activity-icon">🧪</div>
+          {% elif item.prediction_type == "Disease Detection" %}
+          <div class="activity-icon">🍃</div>
+          {% else %}
+          <div class="activity-icon">📌</div>
+          {% endif %}
+
+          <div>
+            <h4>{{ item.prediction_type }}</h4>
+
+            {% if item.result is mapping %} {% if item.result["Recommended
+            Crop"] %}
+            <p>
+              <strong>Result:</strong> {{ item.result["Recommended Crop"] }}
+            </p>
+            {% elif item.result.prediction %}
+            <p><strong>Result:</strong> {{ item.result.prediction }}</p>
+            {% elif item.result.class %}
+            <p><strong>Result:</strong> {{ item.result.class }}</p>
+            {% elif item.result.label %}
+            <p><strong>Result:</strong> {{ item.result.label }}</p>
+            {% elif item.result.result %}
+            <p><strong>Result:</strong> {{ item.result.result }}</p>
+            {% else %}
+            <p><strong>Result:</strong> {{ item.result }}</p>
+            {% endif %} {% if item.result.confidence %}
+            <p><strong>Confidence:</strong> {{ item.result.confidence }}</p>
+            {% endif %} {% else %}
+            <p><strong>Result:</strong> {{ item.result }}</p>
+            {% endif %} {% if item.created_at %}
+            <small>{{ item.created_at.strftime('%d %b %Y, %I:%M %p') }}</small>
+            {% endif %}
+          </div>
+        </div>
+
+        <span class="activity-status {{ item.status }}">
+          {{ item.status|capitalize }}
+        </span>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-activity">
+      <span>📭</span>
+      <h4>No Recent Activity</h4>
+      <p>No crop, fertilizer, or disease analysis available yet.</p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}

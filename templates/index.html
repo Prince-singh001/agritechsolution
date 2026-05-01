@@ -1,0 +1,335 @@
+{% extends 'base.html' %} {% block title %}Home | AgroTech Solution{% endblock
+%} {% block content %}
+
+<section class="hero-section home-cover-section">
+  <div class="hero-overlay">
+    <div class="hero-content">
+      <div class="hero-text">
+        <span class="hero-badge" data-i18n="homeBadge">
+          AgriTech-Solution
+        </span>
+        <link
+          rel="stylesheet"
+          href="{{ url_for('static', filename='css/index.css') }}"
+        />
+
+        <h1 data-i18n="homeHeroTitle">AgriTech Solution</h1>
+
+        <p data-i18n="homeHeroDesc">
+          Make better farming decisions with AI-based crop recommendation,
+          fertilizer guidance, and rice leaf disease detection. Designed to help
+          farmers improve yield, reduce crop loss, and use resources smartly.
+        </p>
+
+        <div class="hero-buttons">
+          {% if session.get('user_id') %}
+          <a
+            href="{{ url_for('dashboard') }}"
+            class="btn-primary"
+            data-i18n="goDashboard"
+          >
+            Go to Dashboard
+          </a>
+          {% else %}
+          <a
+            href="{{ url_for('register') }}"
+            class="btn-primary"
+            data-i18n="getStarted"
+          >
+            Get Started
+          </a>
+          {% endif %}
+
+          <a href="#services" class="btn-secondary" data-i18n="exploreServices">
+            Explore Services
+          </a>
+        </div>
+
+        <div class="hero-highlights">
+          <div class="highlight-box">
+            <h3 data-i18n="homeHighlight1Title">Crop Prediction</h3>
+            <p data-i18n="homeHighlight1Desc">
+              Recommend the best crop based on soil and weather conditions.
+            </p>
+          </div>
+
+          <div class="highlight-box">
+            <h3 data-i18n="homeHighlight2Title">Fertilizer Advice</h3>
+            <p data-i18n="homeHighlight2Desc">
+              Get smart fertilizer suggestions for better soil health.
+            </p>
+          </div>
+
+          <div class="highlight-box">
+            <h3 data-i18n="homeHighlight3Title">Disease Detection</h3>
+            <p data-i18n="homeHighlight3Desc">
+              Detect rice leaf disease from image upload using AI.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-image-card">
+          <img
+            src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1000&q=80"
+            alt="Smart Farming"
+            class="hero-image"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats-section">
+  <div class="stats-container">
+    <div class="stat-card">
+      <h2>3+</h2>
+      <p data-i18n="stat1">AI Modules</p>
+    </div>
+
+    <div class="stat-card">
+      <h2>24/7</h2>
+      <p data-i18n="stat2">Smart Assistance</p>
+    </div>
+
+    <div class="stat-card">
+      <h2>Easy</h2>
+      <p data-i18n="stat3">Farmer Friendly Interface</p>
+    </div>
+
+    <div class="stat-card">
+      <h2>Fast</h2>
+      <p data-i18n="stat4">Instant Predictions</p>
+    </div>
+  </div>
+</section>
+
+<section class="services-section" id="services">
+  <div class="section-heading">
+    <h2 data-i18n="servicesTitle">Our Smart Agriculture Services</h2>
+    <p data-i18n="servicesDesc">
+      Powerful AI tools built to support farmers in crop planning, soil care,
+      and plant disease monitoring.
+    </p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card page-card">
+      <img
+        src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=900&q=80"
+        alt="Crop Recommendation"
+        class="home-card-image"
+      />
+      <div class="service-icon">🌱</div>
+      <h3 data-i18n="service1Title">Crop Recommendation</h3>
+      <p data-i18n="service1Desc">
+        Predict the most suitable crop using Nitrogen, Phosphorus, Potassium,
+        temperature, humidity, pH, and rainfall values.
+      </p>
+      <ul>
+        <li data-i18n="service1List1">Soil nutrient based recommendation</li>
+        <li data-i18n="service1List2">Climate-aware decision support</li>
+        <li data-i18n="service1List3">Helps in better farm planning</li>
+      </ul>
+    </div>
+
+    <div class="service-card page-card">
+      <img
+        src="https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=900&q=80"
+        alt="Fertilizer Recommendation"
+        class="home-card-image"
+      />
+      <div class="service-icon">🧪</div>
+      <h3 data-i18n="service2Title">Fertilizer Recommendation</h3>
+      <p data-i18n="service2Desc">
+        Get fertilizer suggestions according to crop type, nutrient values, soil
+        condition, moisture, and temperature.
+      </p>
+      <ul>
+        <li data-i18n="service2List1">Smart nutrient balancing</li>
+        <li data-i18n="service2List2">Improves soil productivity</li>
+        <li data-i18n="service2List3">Reduces unnecessary fertilizer use</li>
+      </ul>
+    </div>
+
+    <div class="service-card page-card">
+      <img
+        src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&w=900&q=80"
+        alt="Disease Detection"
+        class="home-card-image"
+      />
+      <div class="service-icon">🍃</div>
+      <h3 data-i18n="service3Title">Disease Detection</h3>
+      <p data-i18n="service3Desc">
+        Upload rice leaf images and identify disease using a deep learning
+        MobileNet-based detection model.
+      </p>
+      <ul>
+        <li data-i18n="service3List1">Image-based analysis</li>
+        <li data-i18n="service3List2">Fast disease identification</li>
+        <li data-i18n="service3List3">Supports early treatment decisions</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="benefits-section">
+  <div class="section-heading">
+    <h2 data-i18n="benefitsTitle">Why Farmers Need AgroTech Solutions</h2>
+    <p data-i18n="benefitsDesc">
+      Built to make agriculture more efficient, intelligent, and reliable.
+    </p>
+  </div>
+
+  <div class="benefits-grid">
+    <div class="benefit-card page-card">
+      <img
+        src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=800&q=80"
+        alt="Better Yield Planning"
+        class="home-card-image"
+      />
+      <h3 data-i18n="benefit1Title">Better Yield Planning</h3>
+      <p data-i18n="benefit1Desc">
+        Choose the right crop according to land and climate conditions for
+        improved output.
+      </p>
+    </div>
+
+    <div class="benefit-card page-card">
+      <img
+        src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=800&q=80"
+        alt="Reduced Crop Loss"
+        class="home-card-image"
+      />
+      <h3 data-i18n="benefit2Title">Reduced Crop Loss</h3>
+      <p data-i18n="benefit2Desc">
+        Early disease detection helps farmers take timely action before major
+        damage happens.
+      </p>
+    </div>
+
+    <div class="benefit-card page-card">
+      <img
+        src="https://images.unsplash.com/photo-1471193945509-9ad0617afabf?auto=format&fit=crop&w=800&q=80"
+        alt="Smart Resource Usage"
+        class="home-card-image"
+      />
+      <h3 data-i18n="benefit3Title">Smart Resource Usage</h3>
+      <p data-i18n="benefit3Desc">
+        Use fertilizer only where required and improve nutrient management.
+      </p>
+    </div>
+
+    <div class="benefit-card page-card">
+      <img
+        src="https://images.unsplash.com/photo-1524486361537-8ad15938e1a3?auto=format&fit=crop&w=800&q=80"
+        alt="Easy Decision Making"
+        class="home-card-image"
+      />
+      <h3 data-i18n="benefit4Title">Easy Decision Making</h3>
+      <p data-i18n="benefit4Desc">
+        Get instant AI guidance in a simple format without technical complexity.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="workflow-section">
+  <div class="section-heading">
+    <h2 data-i18n="workflowTitle">How It Works</h2>
+    <p data-i18n="workflowDesc">
+      Simple process for farmers to use AI in agriculture.
+    </p>
+  </div>
+
+  <div class="workflow-grid">
+    <div class="workflow-card page-card">
+      <span class="workflow-step">01</span>
+      <h3 data-i18n="workflow1Title">Enter Farm Data</h3>
+      <p data-i18n="workflow1Desc">
+        Add soil nutrients, temperature, humidity, rainfall, or other required
+        agricultural values.
+      </p>
+    </div>
+
+    <div class="workflow-card page-card">
+      <span class="workflow-step">02</span>
+      <h3 data-i18n="workflow2Title">Run AI Model</h3>
+      <p data-i18n="workflow2Desc">
+        Our trained machine learning and deep learning models analyze the input.
+      </p>
+    </div>
+
+    <div class="workflow-card page-card">
+      <span class="workflow-step">03</span>
+      <h3 data-i18n="workflow3Title">Get Smart Output</h3>
+      <p data-i18n="workflow3Desc">
+        Receive crop recommendation, fertilizer advice, or disease prediction
+        instantly.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="trust-section">
+  <div class="section-heading">
+    <h2 data-i18n="trustTitle">Built for Practical Farming Support</h2>
+    <p data-i18n="trustDesc">
+      AgroSmart AI focuses on real farming problems and provides easy-to-use AI
+      solutions for decision support.
+    </p>
+  </div>
+
+  <div class="trust-grid">
+    <div class="trust-card page-card">
+      <h3 data-i18n="trust1Title">Farmer Friendly</h3>
+      <p data-i18n="trust1Desc">Clean and simple interface for quick use.</p>
+    </div>
+
+    <div class="trust-card page-card">
+      <h3 data-i18n="trust2Title">AI-Based Analysis</h3>
+      <p data-i18n="trust2Desc">
+        Data-driven recommendations for smarter agriculture.
+      </p>
+    </div>
+
+    <div class="trust-card page-card">
+      <h3 data-i18n="trust3Title">Modern Technology</h3>
+      <p data-i18n="trust3Desc">
+        Uses machine learning and deep learning models.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="cta-content">
+    <h2 data-i18n="ctaTitle">Start Smart Farming with AgroSmart AI</h2>
+    <p data-i18n="ctaDesc">
+      Register now and use AI to improve crop selection, fertilizer planning,
+      and disease detection for your farm.
+    </p>
+
+    {% if session.get('user_id') %}
+    <a
+      href="{{ url_for('dashboard') }}"
+      class="btn-primary"
+      data-i18n="goDashboard"
+    >
+      Go to Dashboard
+    </a>
+    {% else %}
+    <a
+      href="{{ url_for('register') }}"
+      class="btn-primary"
+      data-i18n="createAccount"
+    >
+      Create Account
+    </a>
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}

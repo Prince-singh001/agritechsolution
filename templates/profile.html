@@ -1,0 +1,54 @@
+{% extends 'base.html' %} {% block title %}Profile | AgroSolution{% endblock %}
+{% block content %}
+<section class="profile-page">
+  <div class="profile-card">
+    <div class="profile-banner">
+      <div class="profile-avatar">👤</div>
+      <div class="profile-banner-text">
+        <h2 data-i18n="profileTitle">User Profile</h2>
+        <p data-i18n="profileSubtitle">
+          Manage your account information and access settings.
+        </p>
+      </div>
+    </div>
+
+    <div class="profile-details">
+      <div class="profile-info-box">
+        <span class="profile-label" data-i18n="profileName">Name</span>
+        <p class="profile-value">{{ user_name if user_name else 'Farmer' }}</p>
+      </div>
+
+      <div class="profile-info-box">
+        <span class="profile-label" data-i18n="profileStatus">Status</span>
+        <p class="profile-value status-active" data-i18n="profileLoggedIn">
+          Logged In
+        </p>
+      </div>
+
+      <div class="profile-info-box">
+        <span class="profile-label" data-i18n="profileRole">Role</span>
+        <p class="profile-value" data-i18n="profileUserRole">
+          Smart Farming User
+        </p>
+      </div>
+    </div>
+
+    <div class="profile-actions">
+      <a
+        href="{{ url_for('dashboard') }}"
+        class="btn-secondary profile-btn-link"
+        data-i18n="backDashboard"
+      >
+        Back to Dashboard
+      </a>
+      <a
+        href="{{ url_for('logout') }}"
+        class="nav-btn logout-btn profile-logout-btn"
+        data-i18n="navLogout"
+      >
+        Logout
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,12 @@
+flask
+pandas
+numpy
+scikit-learn
+xgboost
+tensorflow
+keras
+pymongo
+python-dotenv
+Werkzeug
+pillow
+requests

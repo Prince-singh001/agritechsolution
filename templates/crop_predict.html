@@ -1,0 +1,399 @@
+{% extends 'base.html' %} {% block title %}Crop Prediction | AgroTech Solution{%
+endblock %} {% block content %}
+
+<section class="crop-page">
+  <div class="crop-hero-card">
+    <div class="crop-hero-content">
+      <span class="crop-badge">🌱 AI Crop Recommendation</span>
+
+      <h1>Crop Recommendation</h1>
+
+      <p>
+        Enter soil nutrients and weather values to get the best crop suggestion
+        with LIME explanation and RAG + LLM based farming guidance.
+      </p>
+
+      <div class="crop-mini-stats">
+        <div>
+          <h3>NPK</h3>
+          <p>Soil nutrients</p>
+        </div>
+
+        <div>
+          <h3>LIME</h3>
+          <p>Model explanation</p>
+        </div>
+
+        <div>
+          <h3>LLM</h3>
+          <p>Smart guidance</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="crop-hero-image-card">
+      <img
+        src="{{ url_for('static', filename='images/crop image 1.avif') }}"
+        alt="Crop Recommendation"
+        class="crop-hero-image"
+      />
+    </div>
+  </div>
+
+  <div class="crop-main-grid">
+    <div class="crop-form-card">
+      <div class="crop-card-heading">
+        <span>📊</span>
+        <div>
+          <h2>Enter Crop Parameters</h2>
+          <p>Fill all values carefully for better crop recommendation.</p>
+        </div>
+      </div>
+
+      <form method="POST" class="crop-grid-form">
+        <div class="crop-input-group">
+          <label for="n">Nitrogen (N)</label>
+          <input
+            type="number"
+            step="any"
+            id="n"
+            name="n"
+            placeholder="Enter Nitrogen value"
+            required
+          />
+        </div>
+
+        <div class="crop-input-group">
+          <label for="p">Phosphorus (P)</label>
+          <input
+            type="number"
+            step="any"
+            id="p"
+            name="p"
+            placeholder="Enter Phosphorus value"
+            required
+          />
+        </div>
+
+        <div class="crop-input-group">
+          <label for="k">Potassium (K)</label>
+          <input
+            type="number"
+            step="any"
+            id="k"
+            name="k"
+            placeholder="Enter Potassium value"
+            required
+          />
+        </div>
+
+        <div class="crop-input-group">
+          <label for="temperature">Temperature</label>
+          <input
+            type="number"
+            step="any"
+            id="temperature"
+            name="temperature"
+            placeholder="Temperature (°C)"
+            required
+          />
+        </div>
+
+        <div class="crop-input-group">
+          <label for="humidity">Humidity</label>
+          <input
+            type="number"
+            step="any"
+            id="humidity"
+            name="humidity"
+            placeholder="Humidity (%)"
+            required
+          />
+        </div>
+
+        <div class="crop-input-group">
+          <label for="ph">pH Value</label>
+          <input
+            type="number"
+            step="any"
+            id="ph"
+            name="ph"
+            placeholder="Soil pH value"
+            required
+          />
+        </div>
+
+        <div class="crop-input-group">
+          <label for="rainfall">Rainfall</label>
+          <input
+            type="number"
+            step="any"
+            id="rainfall"
+            name="rainfall"
+            placeholder="Rainfall (mm)"
+            required
+          />
+        </div>
+
+        <button type="submit" class="btn-primary crop-submit-btn">
+          Predict Crop
+        </button>
+      </form>
+    </div>
+
+    <div class="crop-result-side">
+      {% if result %}
+      <div class="crop-result-card">
+        <div class="crop-result-icon">✅</div>
+
+        <h3>Prediction Result</h3>
+
+        <div class="crop-result-box">
+          <span>Recommended Crop</span>
+          <strong>{{ result["Recommended Crop"] }}</strong>
+        </div>
+
+        {% if result.get("model_accuracy") %}
+        <div class="crop-result-box crop-accuracy-box">
+          <span>Model Accuracy</span>
+          <strong>{{ result["model_accuracy"] }}%</strong>
+        </div>
+        {% endif %}
+
+        <div class="crop-note-box">
+          <h4>🌾 Note</h4>
+          <p>{{ result["note"] }}</p>
+        </div>
+      </div>
+      {% else %}
+      <div class="crop-result-card empty-crop-result">
+        <div class="crop-result-icon">🌿</div>
+
+        <h3>No Prediction Yet</h3>
+
+        <p>
+          Enter soil and weather values, then click Predict Crop to get the
+          recommended crop.
+        </p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% if result %}
+<section class="prediction-details-section">
+  <div class="prediction-details-header">
+    <span>📌 Detailed AI Explanation</span>
+    <h2>Why {{ result["Recommended Crop"] }} is Recommended?</h2>
+    <p>
+      Below details show input analysis, LIME explanation, and RAG + LLM based
+      farming guidance.
+    </p>
+  </div>
+
+  <div class="prediction-detail-grid">
+    <div class="prediction-detail-card">
+      <div class="detail-card-heading">
+        <span>🧪</span>
+        <h3>Input Soil & Weather Details</h3>
+      </div>
+
+      <div class="input-detail-grid">
+        <div class="input-detail-item">
+          <span>Nitrogen</span>
+          <strong>{{ result["soil_n"] }}</strong>
+        </div>
+
+        <div class="input-detail-item">
+          <span>Phosphorus</span>
+          <strong>{{ result["soil_p"] }}</strong>
+        </div>
+
+        <div class="input-detail-item">
+          <span>Potassium</span>
+          <strong>{{ result["soil_k"] }}</strong>
+        </div>
+
+        <div class="input-detail-item">
+          <span>Temperature</span>
+          <strong>{{ result["temperature"] }}°C</strong>
+        </div>
+
+        <div class="input-detail-item">
+          <span>Humidity</span>
+          <strong>{{ result["humidity"] }}%</strong>
+        </div>
+
+        <div class="input-detail-item">
+          <span>pH Value</span>
+          <strong>{{ result["ph"] }}</strong>
+        </div>
+
+        <div class="input-detail-item">
+          <span>Rainfall</span>
+          <strong>{{ result["rainfall"] }} mm</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="prediction-detail-card">
+      <div class="detail-card-heading">
+        <span>🌱</span>
+        <h3>Crop Suitability Summary</h3>
+      </div>
+
+      <div class="summary-box">
+        <p>
+          Based on your entered soil nutrients and climate values, the AI model
+          selected <strong>{{ result["Recommended Crop"] }}</strong> as the most
+          suitable crop.
+        </p>
+
+        <p>
+          The model considered NPK values, temperature, humidity, soil pH, and
+          rainfall before generating this recommendation.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="explanation-grid">
+    <div class="prediction-detail-card lime-card">
+      <div class="detail-card-heading">
+        <span>🧠</span>
+        <h3>LIME Explanation</h3>
+      </div>
+
+      <p class="explanation-desc">
+        LIME explains which input features influenced the prediction most.
+      </p>
+
+      {% if result.get("lime_explanation") %} {% if result["lime_explanation"]
+      is mapping %}
+      <div class="lime-feature-list">
+        {% for feature, value in result["lime_explanation"].items() %}
+        <div class="lime-feature-item">
+          <div>
+            <h4>{{ feature }}</h4>
+            <p>Impact on crop prediction</p>
+          </div>
+
+          <span
+            class="{% if value|string|float >= 0 %}positive-impact{% else %}negative-impact{% endif %}"
+          >
+            {{ value }}
+          </span>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="explanation-text-box">{{ result["lime_explanation"] }}</div>
+      {% endif %} {% else %}
+      <div class="explanation-text-box">
+        <p>
+          LIME explanation is not available yet. After connecting your Python
+          LIME function, this section will show feature impact such as rainfall,
+          humidity, NPK, pH, and temperature contribution.
+        </p>
+      </div>
+      {% endif %} {% if result.get("lime_image") %}
+      <div class="lime-image-box">
+        <h4>LIME Visual Output</h4>
+        <img
+          src="{{ url_for('static', filename=result['lime_image'].replace('static/', '')) }}"
+          alt="LIME Explanation"
+        />
+      </div>
+      {% endif %}
+    </div>
+
+    <div class="prediction-detail-card rag-card">
+      <div class="detail-card-heading">
+        <span>🤖</span>
+        <h3>RAG + LLM Explanation</h3>
+      </div>
+
+      <p class="explanation-desc">
+        RAG + LLM gives a simple farming explanation using agriculture knowledge
+        and AI reasoning.
+      </p>
+
+      {% if result.get("rag_llm_answer") %}
+      <div class="rag-answer-box">{{ result["rag_llm_answer"] | safe }}</div>
+      {% else %}
+      <div class="rag-answer-box">
+        <p>
+          <strong>{{ result["Recommended Crop"] }}</strong> is recommended
+          because your soil and weather values match the crop suitability
+          pattern learned by the AI model.
+        </p>
+
+        <p>
+          For better farming decisions, check soil nutrients, maintain suitable
+          irrigation, and monitor weather before sowing.
+        </p>
+
+        <p>
+          After connecting your RAG + LLM Python function, this section will
+          show detailed explanation, farming tips, risk factors, and best
+          practices.
+        </p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="prediction-detail-card action-card">
+    <div class="detail-card-heading">
+      <span>✅</span>
+      <h3>Recommended Farming Actions</h3>
+    </div>
+
+    {% if result.get("recommendations") %}
+    <ul class="action-list">
+      {% for item in result["recommendations"] %}
+      <li>{{ item }}</li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <ul class="action-list">
+      <li>Check soil nutrient balance before sowing.</li>
+      <li>Maintain proper irrigation according to rainfall and temperature.</li>
+      <li>Monitor crop health weekly after planting.</li>
+      <li>Use fertilizer based on soil testing and crop requirement.</li>
+      <li>
+        Consult local agriculture experts before large-scale farming action.
+      </li>
+    </ul>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+<section class="crop-info-section">
+  <div class="crop-info-card">
+    <div class="crop-info-icon">🌱</div>
+    <h3>Soil Nutrient Based</h3>
+    <p>
+      Uses Nitrogen, Phosphorus and Potassium values to understand soil
+      fertility.
+    </p>
+  </div>
+
+  <div class="crop-info-card">
+    <div class="crop-info-icon">🌦️</div>
+    <h3>Weather Aware</h3>
+    <p>
+      Considers temperature, humidity and rainfall for better crop suitability.
+    </p>
+  </div>
+
+  <div class="crop-info-card">
+    <div class="crop-info-icon">🤖</div>
+    <h3>AI Recommendation</h3>
+    <p>Provides fast crop suggestions to support smart farming decisions.</p>
+  </div>
+</section>
+
+{% endblock %}
