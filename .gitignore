@@ -1,41 +1,42 @@
-# Python
+# Python cache
 __pycache__/
 *.pyc
-*.pyo
-*.pyd
-.Python
-env/
+
+# Virtual environments
 venv/
 .venv/
+env/
 
-# Flask
-instance/
-.webassets-cache
-
-# Environment
+# Environment secrets
 .env
 
 # Uploads
 static/uploads/
+uploads/
 
 # Database
 *.db
 *.sqlite3
 
-# ML / Model
+# ML heavy files
+models/
+checkpoints/
+data/
+dataset/
+datasets/
 *.h5
 *.pkl
 *.joblib
 *.pth
 *.pt
-models/
-checkpoints/
+*.onnx
 
 # Jupyter
 .ipynb_checkpoints/
+*.ipynb
 
-# OS / Editor
-.DS_Store
-Thumbs.db
+# Editor
 .vscode/
 .idea/
+.DS_Store
+Thumbs.db
